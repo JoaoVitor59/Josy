@@ -1,0 +1,170 @@
+{
+  "settings": {
+    "brokerName": "Josy Imóveis",
+    "creci": "CRECI 00000-F",
+    "whatsapp": "5511999999999",
+    "email": "contato@exemplo.com.br",
+    "instagram": "@josyimoveis",
+    "city": "Casas e apartamentos",
+    "heroTitle": "Encontre sua casa no bairro certo.",
+    "heroSubtitle": "Explore o bairro. As casas coloridas estão à venda: clique para visitar o imóvel por dentro, cômodo por cômodo.",
+    "about": "Atendimento direto com a corretora, do primeiro contato à entrega das chaves. Cada imóvel é visitado, fotografado e apresentado com todos os detalhes, para você conhecer tudo antes mesmo da visita.",
+    "updatedAt": "2026-11-27T23:45:40.933Z"
+  },
+  "properties": [
+    {
+      "id": "demo-casa",
+      "slug": "casa-jardim-das-acacias",
+      "title": "Casa Jardim das Acácias",
+      "type": "casa",
+      "status": "disponivel",
+      "published": true,
+      "price": 1290000,
+      "neighborhood": "Jardim das Acácias",
+      "address": "Rua das Acácias (endereço de exemplo)",
+      "area": 210,
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "parking": 2,
+      "description": "Casa térrea com conceito aberto, sala integrada à cozinha gourmet e grandes portas de vidro que se abrem para a piscina. Suíte master com closet e área de lazer completa para receber a família.",
+      "highlights": [
+        "Piscina aquecida",
+        "Cozinha com ilha",
+        "Suíte com closet",
+        "Área de lazer coberta"
+      ],
+      "cover": "/demo/casa-fachada.jpg",
+      "plan": "/demo/casa-planta.jpg",
+      "rooms": [
+        {
+          "id": "c-sala",
+          "name": "Sala de estar",
+          "description": "Pé-direito alto e integração total com o jardim.",
+          "photos": [
+            "/demo/casa-sala.jpg"
+          ],
+          "hotspot": {
+            "x": 30,
+            "y": 57
+          }
+        },
+        {
+          "id": "c-cozinha",
+          "name": "Cozinha",
+          "description": "Ilha central em quartzo e armários sob medida.",
+          "photos": [
+            "/demo/casa-cozinha.jpg"
+          ],
+          "hotspot": {
+            "x": 46,
+            "y": 36
+          }
+        },
+        {
+          "id": "c-suite",
+          "name": "Suíte master",
+          "description": "Cabeceira ripada e iluminação indireta.",
+          "photos": [
+            "/demo/casa-suite.jpg"
+          ],
+          "hotspot": {
+            "x": 27,
+            "y": 26
+          }
+        },
+        {
+          "id": "c-lazer",
+          "name": "Área de lazer",
+          "description": "Deck de madeira, piscina e espaço para refeições.",
+          "photos": [
+            "/demo/casa-lazer.jpg"
+          ],
+          "hotspot": {
+            "x": 72,
+            "y": 62
+          }
+        }
+      ],
+      "lotId": "D3",
+      "createdAt": "2026-11-02T12:00:00.000Z",
+      "updatedAt": "2026-11-27T23:45:40.933Z"
+    },
+    {
+      "id": "demo-ap",
+      "slug": "apartamento-vista-parque",
+      "title": "Apartamento Vista Parque",
+      "type": "apartamento",
+      "status": "disponivel",
+      "published": true,
+      "price": 780000,
+      "neighborhood": "Centro",
+      "address": "Av. Central (endereço de exemplo) · 9º andar",
+      "area": 86,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "parking": 1,
+      "description": "Apartamento de alto padrão com varanda gourmet e vista para a cidade. Sala ampla integrada à cozinha americana, suíte com vista e acabamento em porcelanato.",
+      "highlights": [
+        "Varanda gourmet",
+        "Vista panorâmica",
+        "Portaria 24h",
+        "Academia e piscina no prédio"
+      ],
+      "cover": "/demo/ap-fachada.jpg",
+      "plan": "/demo/ap-planta.jpg",
+      "rooms": [
+        {
+          "id": "a-sala",
+          "name": "Sala de estar",
+          "description": "Integrada à cozinha e à varanda.",
+          "photos": [
+            "/demo/ap-sala.jpg"
+          ],
+          "hotspot": {
+            "x": 40,
+            "y": 63
+          }
+        },
+        {
+          "id": "a-quarto",
+          "name": "Suíte",
+          "description": "Janela do piso ao teto com vista da cidade.",
+          "photos": [
+            "/demo/ap-quarto.jpg"
+          ],
+          "hotspot": {
+            "x": 77,
+            "y": 30
+          }
+        },
+        {
+          "id": "a-banheiro",
+          "name": "Banheiro",
+          "description": "Box de vidro e bancada em madeira.",
+          "photos": [
+            "/demo/ap-banheiro.jpg"
+          ],
+          "hotspot": {
+            "x": 54,
+            "y": 22
+          }
+        },
+        {
+          "id": "a-varanda",
+          "name": "Varanda",
+          "description": "Pôr do sol todos os dias.",
+          "photos": [
+            "/demo/ap-varanda.jpg"
+          ],
+          "hotspot": {
+            "x": 28,
+            "y": 77
+          }
+        }
+      ],
+      "lotId": "F1",
+      "createdAt": "2026-11-01T12:00:00.000Z",
+      "updatedAt": "2026-11-27T23:45:40.933Z"
+    }
+  ]
+}
