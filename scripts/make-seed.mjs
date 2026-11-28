@@ -46,6 +46,21 @@ const seed = {
       ],
       lotId: "F1", createdAt: "2026-11-01T12:00:00.000Z", updatedAt: now,
     },
+    {
+      id: "serraria-diadema", slug: "apartamento-serraria-diadema", title: "Apartamento na Serraria", type: "apartamento", status: "disponivel", published: true,
+      price: 0, neighborhood: "Serraria, Diadema", address: "Serraria · Diadema – SP",
+      area: 0, bedrooms: 0, bathrooms: 0, parking: 0,
+      description: "Apartamento na Serraria, em Diadema. Sala com parede de destaque, cozinha com armários planejados e bancada, quarto com guarda-roupa de portas de correr e piso cerâmico em todos os ambientes. Aceita financiamento bancário.\n\nA planta 3D é ilustrativa, feita a partir das fotos do imóvel.",
+      highlights: ["Aceita financiamento bancário", "Cozinha com armários planejados", "Guarda-roupa embutido no quarto", "Piso cerâmico em todo o apartamento"],
+      cover: "/demo/serraria/capa.jpg", plan: "/demo/serraria/planta.jpg",
+      rooms: [
+        room("s-sala", "Sala", "/demo/serraria/sala.jpg", 24, 63, "Parede de destaque e porta de entrada."),
+        room("s-cozinha", "Cozinha", "/demo/serraria/cozinha.jpg", 33, 32, "Armários planejados, bancada com cuba e azulejo até o teto."),
+        room("s-corredor", "Circulação", "/demo/serraria/corredor.jpg", 47, 58, "Corredor que liga sala, banheiro e quartos."),
+        room("s-quarto", "Quarto", "/demo/serraria/quarto.jpg", 76, 33, "Guarda-roupa de portas de correr e prateleiras."),
+      ],
+      lotId: "B1", createdAt: "2026-11-28T03:00:00.000Z", updatedAt: now,
+    },
   ],
 };
 writeFileSync(new URL("../data/seed.json", import.meta.url), JSON.stringify(seed, null, 2));

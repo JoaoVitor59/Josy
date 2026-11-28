@@ -42,6 +42,15 @@ export function pushPhoto(container: HTMLElement | null, src: string, alt: strin
   container.appendChild(layer);
 
   const go = () => {
+    // foto vertical (celular): mostra inteira, com a própria foto desfocada preenchendo as laterais
+    if (img.naturalWidth && img.naturalWidth / img.naturalHeight < 1.15) {
+      layer.classList.add("portrait");
+      const bg = new Image();
+      bg.src = src;
+      bg.alt = "";
+      bg.className = "bg";
+      layer.insertBefore(bg, img);
+    }
     run(
       layer,
       [

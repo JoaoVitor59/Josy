@@ -341,3 +341,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01e
   .room-nav { justify-content: flex-start; }
   .room-chips { justify-content: flex-start; }
 }
+
+/* fotos verticais em tela cheia */
+.photo-layer.portrait { background: #000; }
+.photo-layer.portrait img.bg { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(30px) brightness(.5) saturate(1.2); animation: none; }
+.photo-layer.portrait img:not(.bg) { position: relative; object-fit: contain; }

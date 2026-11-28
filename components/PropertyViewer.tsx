@@ -211,10 +211,10 @@ export default function PropertyViewer({ p, settings }: { p: Property; settings:
               <b>{formatPrice(p.price)}</b>
             </div>
             <div className="spec-grid">
-              <span><b>{p.area || "—"} m²</b>Área</span>
-              <span><b>{p.bedrooms}</b>Quartos</span>
-              <span><b>{p.bathrooms}</b>Banheiros</span>
-              <span><b>{p.parking}</b>Vagas</span>
+              {p.area > 0 && <span><b>{p.area} m²</b>Área</span>}
+              {p.bedrooms > 0 && <span><b>{p.bedrooms}</b>Quartos</span>}
+              {p.bathrooms > 0 && <span><b>{p.bathrooms}</b>Banheiros</span>}
+              {p.parking > 0 && <span><b>{p.parking}</b>Vagas</span>}
             </div>
             {rooms.length > 0 && (
               <>
