@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { EASE, reducedMotion } from "@/lib/camera";
 import { LOTS, MAP_H, MAP_W, PARK, ROAD, ROADS_X, ROADS_Y, ROOF_COLORS, type Lot } from "@/lib/map";
 import type { Property } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
@@ -119,6 +120,33 @@ function Building({ lot, color }: { lot: Lot; color: string | null }) {
 export default function NeighborhoodMap({ listings }: { listings: MapListing[] }) {
   const router = useRouter();
   const wrapRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const diving = useRef(false);
+
+  // se voltou para cá com o véu do mergulho ainda na tela, tira
+  useEffect(() => {
+    document.querySelectorAll(".map-dive").forEach((v) => v.remove());
+  }, []);
+
+  /** A câmera mergulha no lote clicado e então abre o imóvel. */
+  const dive = (lot: Lot, slug: string) => {
+    const href = `/imovel/${slug}`;
+    const svg = svgRef.current;
+    if (diving.current) return;
+    if (!svg || reducedMotion()) return router.push(href);
+    diving.current = true;
+    router.prefetch(href);
+    setHover(null);
+    svg.style.transformOrigin = `${((lot.x + lot.w / 2) / MAP_W) * 100}% ${((lot.y + lot.h / 2) / MAP_H) * 100}%`;
+    svg.animate([{ transform: "scale(1)" }, { transform: "scale(7)" }], { duration: 1100, easing: EASE, fill: "forwards" });
+    const veil = document.createElement("div");
+    veil.className = "map-dive";
+    veil.style.opacity = "0";
+    document.body.appendChild(veil);
+    veil
+      .animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 700, easing: "ease-in", fill: "both" })
+      .finished.then(() => router.push(href));
+  };
   const [hover, setHover] = useState<{ l: MapListing; x: number; y: number } | null>(null);
 
   const byLot = useMemo(() => {
@@ -149,7 +177,7 @@ export default function NeighborhoodMap({ listings }: { listings: MapListing[] }
   return (
     <div className="map-wrap" ref={wrapRef} onMouseLeave={() => setHover(null)}>
       <div className="map-stage">
-        <svg className="map-svg" viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-label="Mapa ilustrado do bairro. Casas coloridas estão à venda.">
+        <svg ref={svgRef} className="map-svg" viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-label="Mapa ilustrado do bairro. Casas coloridas estão à venda.">
           <defs>
             <radialGradient id="glow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#ffd27a" stopOpacity="0.55" />
@@ -213,7 +241,7 @@ export default function NeighborhoodMap({ listings }: { listings: MapListing[] }
             const { listing } = hit;
             const cx = lot.x + lot.w / 2;
             const cy = lot.y + lot.h / 2;
-            const go = () => router.push(`/imovel/${listing.slug}`);
+            const go = () => dive(lot, listing.slug);
             return (
               <g
                 key={lot.id}
@@ -223,7 +251,10 @@ export default function NeighborhoodMap({ listings }: { listings: MapListing[] }
                 aria-label={`${listing.title}, ${formatPrice(listing.price)}. Abrir imóvel.`}
                 onClick={go}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go())}
-                onMouseEnter={(e) => showTip(listing, e.currentTarget)}
+                onMouseEnter={(e) => {
+                  showTip(listing, e.currentTarget);
+                  router.prefetch(`/imovel/${listing.slug}`);
+                }}
                 onFocus={(e) => showTip(listing, e.currentTarget)}
                 onBlur={() => setHover(null)}
               >
