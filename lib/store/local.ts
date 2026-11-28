@@ -31,7 +31,9 @@ async function read(): Promise<DB> {
       try {
         db = JSON.parse(await fs.readFile(SEED_FILE, "utf8"));
       } catch {}
-      await write(db);
+      // em hospedagem sem disco gravável (Vercel/Netlify sem Supabase) o site funciona
+      // só para leitura, mostrando os imóveis de demonstração
+      await write(db).catch(() => {});
       return db;
     })();
     return seeding;

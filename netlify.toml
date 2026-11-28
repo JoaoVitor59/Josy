@@ -1,0 +1,8 @@
+# Deploy no Netlify (plano gratuito permite uso comercial).
+# O Netlify detecta o Next.js sozinho; este arquivo só fixa o comando e a versão do Node.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
