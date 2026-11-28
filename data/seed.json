@@ -9,7 +9,7 @@
     "heroTitle": "Encontre sua casa no bairro certo.",
     "heroSubtitle": "Explore o bairro. As casas coloridas estão à venda: clique para visitar o imóvel por dentro, cômodo por cômodo.",
     "about": "Atendimento direto com a corretora, do primeiro contato à entrega das chaves. Cada imóvel é visitado, fotografado e apresentado com todos os detalhes, para você conhecer tudo antes mesmo da visita.",
-    "updatedAt": "2026-11-28T00:05:36.296Z"
+    "updatedAt": "2026-11-28T00:12:46.726Z"
   },
   "properties": [
     {
@@ -87,7 +87,7 @@
       ],
       "lotId": "D3",
       "createdAt": "2026-11-02T12:00:00.000Z",
-      "updatedAt": "2026-11-28T00:05:36.296Z"
+      "updatedAt": "2026-11-28T00:12:46.726Z"
     },
     {
       "id": "demo-ap",
@@ -164,7 +164,7 @@
       ],
       "lotId": "F1",
       "createdAt": "2026-11-01T12:00:00.000Z",
-      "updatedAt": "2026-11-28T00:05:36.296Z"
+      "updatedAt": "2026-11-28T00:12:46.726Z"
     },
     {
       "id": "serraria-diadema",
@@ -198,8 +198,8 @@
             "/demo/serraria/sala.jpg"
           ],
           "hotspot": {
-            "x": 24,
-            "y": 63
+            "x": 22,
+            "y": 60
           }
         },
         {
@@ -210,8 +210,8 @@
             "/demo/serraria/cozinha.jpg"
           ],
           "hotspot": {
-            "x": 33,
-            "y": 32
+            "x": 32,
+            "y": 33
           }
         },
         {
@@ -222,8 +222,8 @@
             "/demo/serraria/corredor.jpg"
           ],
           "hotspot": {
-            "x": 47,
-            "y": 58
+            "x": 46,
+            "y": 62
           }
         },
         {
@@ -234,14 +234,14 @@
             "/demo/serraria/quarto.jpg"
           ],
           "hotspot": {
-            "x": 76,
-            "y": 33
+            "x": 74,
+            "y": 35
           }
         }
       ],
       "lotId": "B1",
       "createdAt": "2026-11-28T03:00:00.000Z",
-      "updatedAt": "2026-11-28T00:05:36.296Z"
+      "updatedAt": "2026-11-28T00:12:46.726Z"
     }
   ]
 }
