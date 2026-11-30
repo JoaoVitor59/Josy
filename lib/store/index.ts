@@ -1,6 +1,7 @@
 import type { Property, Settings } from "../types";
 import { localStore } from "./local";
 import { supabaseStore } from "./supabase";
+import { withDefaults } from "../normalize";
 
 export interface Store {
   getSettings(): Promise<Settings>;
@@ -18,12 +19,13 @@ export const store: Store = usingSupabase ? supabaseStore() : localStore();
 
 export async function publishedProperties(): Promise<Property[]> {
   const all = await store.listProperties();
-  return all.filter((p) => p.published);
+  return all.filter((p) => p.published).map(withDefaults);
 }
 
 export async function propertyBySlug(slug: string): Promise<Property | null> {
   const all = await store.listProperties();
-  return all.find((p) => p.slug === slug) ?? null;
+  const p = all.find((x) => x.slug === slug);
+  return p ? withDefaults(p) : null;
 }
 
 /** Marca d'água de versão: muda sempre que algo é salvo no painel. */

@@ -5,243 +5,315 @@
     "whatsapp": "5511999999999",
     "email": "contato@exemplo.com.br",
     "instagram": "@josyimoveis",
-    "city": "Casas e apartamentos",
-    "heroTitle": "Encontre sua casa no bairro certo.",
-    "heroSubtitle": "Explore o bairro. As casas coloridas estão à venda: clique para visitar o imóvel por dentro, cômodo por cômodo.",
-    "about": "Atendimento direto com a corretora, do primeiro contato à entrega das chaves. Cada imóvel é visitado, fotografado e apresentado com todos os detalhes, para você conhecer tudo antes mesmo da visita.",
-    "updatedAt": "2026-11-28T00:12:46.726Z"
+    "city": "Diadema, São Bernardo e região",
+    "heroTitle": "Imóveis à venda com atendimento direto da corretora",
+    "heroSubtitle": "Apartamentos, casas e terrenos. Fale direto comigo pelo WhatsApp e agende sua visita.",
+    "about": "Atendimento direto com a corretora, do primeiro contato à entrega das chaves. Tiro suas dúvidas, acompanho a visita e ajudo com o financiamento bancário.",
+    "updatedAt": "2026-11-30T16:11:19.806Z"
   },
   "properties": [
     {
-      "id": "demo-casa",
-      "slug": "casa-jardim-das-acacias",
-      "title": "Casa Jardim das Acácias",
-      "type": "casa",
-      "status": "disponivel",
-      "published": true,
-      "price": 1290000,
-      "neighborhood": "Jardim das Acácias",
-      "address": "Rua das Acácias (endereço de exemplo)",
-      "area": 210,
-      "bedrooms": 3,
-      "bathrooms": 3,
-      "parking": 2,
-      "description": "Casa térrea com conceito aberto, sala integrada à cozinha gourmet e grandes portas de vidro que se abrem para a piscina. Suíte master com closet e área de lazer completa para receber a família.",
-      "highlights": [
-        "Piscina aquecida",
-        "Cozinha com ilha",
-        "Suíte com closet",
-        "Área de lazer coberta"
-      ],
-      "cover": "/demo/casa-fachada.jpg",
-      "plan": "/demo/casa-planta.jpg",
-      "rooms": [
-        {
-          "id": "c-sala",
-          "name": "Sala de estar",
-          "description": "Pé-direito alto e integração total com o jardim.",
-          "photos": [
-            "/demo/casa-sala.jpg"
-          ],
-          "hotspot": {
-            "x": 30,
-            "y": 57
-          }
-        },
-        {
-          "id": "c-cozinha",
-          "name": "Cozinha",
-          "description": "Ilha central em quartzo e armários sob medida.",
-          "photos": [
-            "/demo/casa-cozinha.jpg"
-          ],
-          "hotspot": {
-            "x": 46,
-            "y": 36
-          }
-        },
-        {
-          "id": "c-suite",
-          "name": "Suíte master",
-          "description": "Cabeceira ripada e iluminação indireta.",
-          "photos": [
-            "/demo/casa-suite.jpg"
-          ],
-          "hotspot": {
-            "x": 27,
-            "y": 26
-          }
-        },
-        {
-          "id": "c-lazer",
-          "name": "Área de lazer",
-          "description": "Deck de madeira, piscina e espaço para refeições.",
-          "photos": [
-            "/demo/casa-lazer.jpg"
-          ],
-          "hotspot": {
-            "x": 72,
-            "y": 62
-          }
-        }
-      ],
-      "lotId": "D3",
-      "createdAt": "2026-11-02T12:00:00.000Z",
-      "updatedAt": "2026-11-28T00:12:46.726Z"
-    },
-    {
-      "id": "demo-ap",
-      "slug": "apartamento-vista-parque",
-      "title": "Apartamento Vista Parque",
-      "type": "apartamento",
-      "status": "disponivel",
-      "published": true,
-      "price": 780000,
-      "neighborhood": "Centro",
-      "address": "Av. Central (endereço de exemplo) · 9º andar",
-      "area": 86,
-      "bedrooms": 2,
-      "bathrooms": 2,
-      "parking": 1,
-      "description": "Apartamento de alto padrão com varanda gourmet e vista para a cidade. Sala ampla integrada à cozinha americana, suíte com vista e acabamento em porcelanato.",
-      "highlights": [
-        "Varanda gourmet",
-        "Vista panorâmica",
-        "Portaria 24h",
-        "Academia e piscina no prédio"
-      ],
-      "cover": "/demo/ap-fachada.jpg",
-      "plan": "/demo/ap-planta.jpg",
-      "rooms": [
-        {
-          "id": "a-sala",
-          "name": "Sala de estar",
-          "description": "Integrada à cozinha e à varanda.",
-          "photos": [
-            "/demo/ap-sala.jpg"
-          ],
-          "hotspot": {
-            "x": 40,
-            "y": 63
-          }
-        },
-        {
-          "id": "a-quarto",
-          "name": "Suíte",
-          "description": "Janela do piso ao teto com vista da cidade.",
-          "photos": [
-            "/demo/ap-quarto.jpg"
-          ],
-          "hotspot": {
-            "x": 77,
-            "y": 30
-          }
-        },
-        {
-          "id": "a-banheiro",
-          "name": "Banheiro",
-          "description": "Box de vidro e bancada em madeira.",
-          "photos": [
-            "/demo/ap-banheiro.jpg"
-          ],
-          "hotspot": {
-            "x": 54,
-            "y": 22
-          }
-        },
-        {
-          "id": "a-varanda",
-          "name": "Varanda",
-          "description": "Pôr do sol todos os dias.",
-          "photos": [
-            "/demo/ap-varanda.jpg"
-          ],
-          "hotspot": {
-            "x": 28,
-            "y": 77
-          }
-        }
-      ],
-      "lotId": "F1",
-      "createdAt": "2026-11-01T12:00:00.000Z",
-      "updatedAt": "2026-11-28T00:12:46.726Z"
-    },
-    {
-      "id": "serraria-diadema",
-      "slug": "apartamento-serraria-diadema",
-      "title": "Apartamento na Serraria",
-      "type": "apartamento",
       "status": "disponivel",
       "published": true,
       "price": 0,
-      "neighborhood": "Serraria, Diadema",
-      "address": "Serraria · Diadema – SP",
+      "address": "",
       "area": 0,
       "bedrooms": 0,
       "bathrooms": 0,
       "parking": 0,
-      "description": "Apartamento na Serraria, em Diadema. Sala com parede de destaque, cozinha com armários planejados e bancada, quarto com guarda-roupa de portas de correr e piso cerâmico em todos os ambientes. Aceita financiamento bancário.\n\nA planta 3D é ilustrativa, feita a partir das fotos do imóvel.",
+      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "id": "centro-diadema",
+      "slug": "apartamento-centro-diadema",
+      "title": "Apartamento no Centro de Diadema",
+      "type": "apartamento",
+      "neighborhood": "Centro",
+      "city": "Diadema",
+      "description": "Apartamento no centro de Diadema, todo acabado e escriturado, no 4º andar. Dá para financiar pelo banco.\n\nSala com parede de destaque em textura e teto rebaixado em gesso com spots, corredor com claraboia, cozinha com azulejo até o teto e janela, e quartos com guarda-roupa embutido.",
+      "highlights": [
+        "Escriturado",
+        "Aceita financiamento bancário",
+        "4º andar",
+        "Todo acabado",
+        "Teto em gesso com spots"
+      ],
+      "cover": "/fotos/apartamento-centro-diadema/sala.jpg",
+      "rooms": [
+        {
+          "id": "apartamento-centro-diadema-sala",
+          "name": "Sala",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-centro-diadema/sala.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-centro-diadema-corredor",
+          "name": "Corredor",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-centro-diadema/corredor.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-centro-diadema-cozinha",
+          "name": "Cozinha",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-centro-diadema/cozinha.jpg",
+            "/fotos/apartamento-centro-diadema/cozinha-2.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-centro-diadema-quarto1",
+          "name": "Quarto",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-centro-diadema/quarto-1.jpg",
+            "/fotos/apartamento-centro-diadema/quarto-1b.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-centro-diadema-quarto2",
+          "name": "Quarto",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-centro-diadema/quarto-2.jpg"
+          ]
+        }
+      ],
+      "createdAt": "2026-11-30T12:05:00.000Z"
+    },
+    {
+      "status": "disponivel",
+      "published": true,
+      "price": 0,
+      "address": "",
+      "area": 0,
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "parking": 0,
+      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "id": "casa-grande-diadema",
+      "slug": "apartamento-casa-grande-diadema",
+      "title": "Apartamento no Casa Grande",
+      "type": "apartamento",
+      "neighborhood": "Casa Grande",
+      "city": "Diadema",
+      "description": "Apartamento no Casa Grande, em Diadema, no 4º andar.\n\nPintura nova e piso porcelanato na sala e nos quartos. Banheiro com box de vidro e armários planejados, cozinha com pia e gabinete, e área de serviço com janela e varal de teto.",
+      "highlights": [
+        "4º andar",
+        "Pintura nova",
+        "Piso porcelanato",
+        "Banheiro com box e armários planejados"
+      ],
+      "cover": "/fotos/apartamento-casa-grande-diadema/quarto-1.jpg",
+      "rooms": [
+        {
+          "id": "apartamento-casa-grande-diadema-quarto1",
+          "name": "Quarto",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-casa-grande-diadema/quarto-1.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-casa-grande-diadema-sala",
+          "name": "Sala",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-casa-grande-diadema/sala.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-casa-grande-diadema-quarto2",
+          "name": "Quarto",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-casa-grande-diadema/quarto-2.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-casa-grande-diadema-cozinha",
+          "name": "Cozinha",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-casa-grande-diadema/cozinha.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-casa-grande-diadema-servico",
+          "name": "Área de serviço",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-casa-grande-diadema/area-de-servico.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-casa-grande-diadema-banheiro",
+          "name": "Banheiro",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-casa-grande-diadema/banheiro.jpg"
+          ]
+        }
+      ],
+      "createdAt": "2026-11-30T12:04:00.000Z"
+    },
+    {
+      "status": "disponivel",
+      "published": true,
+      "price": 0,
+      "address": "",
+      "area": 0,
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "parking": 0,
+      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "id": "serraria-diadema",
+      "slug": "apartamento-serraria-diadema",
+      "title": "Apartamento na Serraria",
+      "type": "apartamento",
+      "neighborhood": "Serraria",
+      "city": "Diadema",
+      "description": "Apartamento na Serraria, em Diadema. Aceita financiamento bancário.\n\nSala com parede de destaque, cozinha com armários planejados e bancada, quarto com guarda-roupa de portas de correr e piso cerâmico em todos os ambientes.",
       "highlights": [
         "Aceita financiamento bancário",
         "Cozinha com armários planejados",
-        "Guarda-roupa embutido no quarto",
+        "Guarda-roupa embutido",
         "Piso cerâmico em todo o apartamento"
       ],
-      "cover": "/demo/serraria/capa.jpg",
-      "plan": "/demo/serraria/planta.jpg",
+      "cover": "/fotos/apartamento-serraria-diadema/sala.jpg",
       "rooms": [
         {
-          "id": "s-sala",
+          "id": "apartamento-serraria-diadema-sala",
           "name": "Sala",
-          "description": "Parede de destaque e porta de entrada.",
+          "description": "",
           "photos": [
-            "/demo/serraria/sala.jpg"
-          ],
-          "hotspot": {
-            "x": 22,
-            "y": 60
-          }
+            "/fotos/apartamento-serraria-diadema/sala.jpg"
+          ]
         },
         {
-          "id": "s-cozinha",
+          "id": "apartamento-serraria-diadema-cozinha",
           "name": "Cozinha",
-          "description": "Armários planejados, bancada com cuba e azulejo até o teto.",
+          "description": "",
           "photos": [
-            "/demo/serraria/cozinha.jpg"
-          ],
-          "hotspot": {
-            "x": 32,
-            "y": 33
-          }
+            "/fotos/apartamento-serraria-diadema/cozinha.jpg"
+          ]
         },
         {
-          "id": "s-corredor",
-          "name": "Circulação",
-          "description": "Corredor que liga sala, banheiro e quartos.",
+          "id": "apartamento-serraria-diadema-corredor",
+          "name": "Corredor",
+          "description": "",
           "photos": [
-            "/demo/serraria/corredor.jpg"
-          ],
-          "hotspot": {
-            "x": 46,
-            "y": 62
-          }
+            "/fotos/apartamento-serraria-diadema/corredor.jpg"
+          ]
         },
         {
-          "id": "s-quarto",
+          "id": "apartamento-serraria-diadema-quarto",
           "name": "Quarto",
-          "description": "Guarda-roupa de portas de correr e prateleiras.",
+          "description": "",
           "photos": [
-            "/demo/serraria/quarto.jpg"
-          ],
-          "hotspot": {
-            "x": 74,
-            "y": 35
-          }
+            "/fotos/apartamento-serraria-diadema/quarto.jpg"
+          ]
         }
       ],
-      "lotId": "B1",
-      "createdAt": "2026-11-28T03:00:00.000Z",
-      "updatedAt": "2026-11-28T00:12:46.726Z"
+      "createdAt": "2026-11-30T12:03:00.000Z"
+    },
+    {
+      "status": "disponivel",
+      "published": true,
+      "price": 0,
+      "address": "",
+      "area": 0,
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "parking": 0,
+      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "id": "sbc",
+      "slug": "apartamento-sao-bernardo-do-campo",
+      "title": "Apartamento em São Bernardo do Campo",
+      "type": "apartamento",
+      "neighborhood": "",
+      "city": "São Bernardo do Campo",
+      "description": "Apartamento em São Bernardo do Campo.\n\nSala para dois ambientes (estar e jantar) com janela ampla, cozinha, banheiro com box de vidro e piso claro. Janela com vista para a área verde do condomínio.",
+      "highlights": [
+        "Sala para dois ambientes",
+        "Banheiro com box de vidro",
+        "Vista para área verde"
+      ],
+      "cover": "/fotos/apartamento-sbc/sala.jpg",
+      "rooms": [
+        {
+          "id": "apartamento-sbc-sala",
+          "name": "Sala",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-sbc/sala.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-sbc-cozinha",
+          "name": "Cozinha",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-sbc/cozinha.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-sbc-banheiro",
+          "name": "Banheiro",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-sbc/banheiro.jpg"
+          ]
+        },
+        {
+          "id": "apartamento-sbc-vista",
+          "name": "Vista da janela",
+          "description": "",
+          "photos": [
+            "/fotos/apartamento-sbc/vista.jpg"
+          ]
+        }
+      ],
+      "createdAt": "2026-11-30T12:02:00.000Z"
+    },
+    {
+      "status": "disponivel",
+      "published": true,
+      "price": 0,
+      "address": "",
+      "area": 0,
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "parking": 0,
+      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "id": "itanhaem",
+      "slug": "terrenos-itanhaem",
+      "title": "Terrenos em Itanhaém",
+      "type": "terreno",
+      "neighborhood": "",
+      "city": "Itanhaém",
+      "description": "Terrenos em Itanhaém, no litoral sul de São Paulo.\n\nLotes cercados, com muito verde em volta, de frente para rua asfaltada e com rede elétrica na rua.",
+      "highlights": [
+        "Rua asfaltada",
+        "Rede elétrica na rua",
+        "Terreno cercado",
+        "Litoral sul de SP"
+      ],
+      "cover": "/fotos/terrenos-itanhaem/terreno-1.jpg",
+      "rooms": [
+        {
+          "id": "terrenos-itanhaem-fotos",
+          "name": "Terreno",
+          "description": "",
+          "photos": [
+            "/fotos/terrenos-itanhaem/terreno-1.jpg",
+            "/fotos/terrenos-itanhaem/terreno-2.jpg"
+          ]
+        }
+      ],
+      "createdAt": "2026-11-30T12:01:00.000Z"
     }
   ]
 }

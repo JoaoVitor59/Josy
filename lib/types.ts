@@ -1,18 +1,12 @@
-export type PropertyType = "casa" | "apartamento";
+export type PropertyType = "apartamento" | "casa" | "terreno";
 export type PropertyStatus = "disponivel" | "reservado" | "vendido";
 
-export interface Hotspot {
-  /** Posição em % da largura/altura da imagem panorâmica (0–100). */
-  x: number;
-  y: number;
-}
-
+/** Grupo de fotos de um ambiente (Sala, Cozinha, Quarto…). */
 export interface Room {
   id: string;
   name: string;
   description: string;
   photos: string[];
-  hotspot: Hotspot | null;
 }
 
 export interface Property {
@@ -23,7 +17,10 @@ export interface Property {
   status: PropertyStatus;
   published: boolean;
   price: number;
+  /** Bairro (ex.: Centro, Serraria). */
   neighborhood: string;
+  /** Cidade (ex.: Diadema). */
+  city: string;
   address: string;
   area: number;
   bedrooms: number;
@@ -31,13 +28,9 @@ export interface Property {
   parking: number;
   description: string;
   highlights: string[];
-  /** Foto principal (fachada / vista aérea). */
+  /** Foto principal (primeira da galeria e a do anúncio na lista). */
   cover: string | null;
-  /** Imagem panorâmica do imóvel inteiro (planta 3D, maquete, vista de cima). */
-  plan: string | null;
   rooms: Room[];
-  /** Lote do mapa do bairro onde a casa colorida aparece. */
-  lotId: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -56,8 +49,15 @@ export interface Settings {
 }
 
 export const TYPE_LABEL: Record<PropertyType, string> = {
-  casa: "Casa",
   apartamento: "Apartamento",
+  casa: "Casa",
+  terreno: "Terreno",
+};
+
+export const TYPE_PLURAL: Record<PropertyType, string> = {
+  apartamento: "Apartamentos",
+  casa: "Casas",
+  terreno: "Terrenos",
 };
 
 export const STATUS_LABEL: Record<PropertyStatus, string> = {

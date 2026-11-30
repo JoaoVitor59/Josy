@@ -6,11 +6,10 @@ export const DEFAULT_SETTINGS: Settings = {
   whatsapp: "5511999999999",
   email: "contato@exemplo.com.br",
   instagram: "@josyimoveis",
-  city: "Sua cidade",
-  heroTitle: "Encontre sua casa no bairro certo.",
-  heroSubtitle:
-    "Explore o bairro. As casas coloridas estão à venda: clique para visitar o imóvel por dentro, cômodo por cômodo.",
+  city: "Diadema, São Bernardo e região",
+  heroTitle: "Imóveis à venda com atendimento direto da corretora",
+  heroSubtitle: "Apartamentos, casas e terrenos. Fale direto comigo pelo WhatsApp e agende sua visita.",
   about:
-    "Atendimento direto com a corretora, do primeiro contato à entrega das chaves. Cada imóvel é visitado, fotografado e apresentado com todos os detalhes.",
+    "Atendimento direto com a corretora, do primeiro contato à entrega das chaves. Tiro suas dúvidas, acompanho a visita e ajudo com o financiamento bancário.",
   updatedAt: new Date(0).toISOString(),
 };

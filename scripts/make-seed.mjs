@@ -1,7 +1,10 @@
-// Gera data/seed.json (dados de demonstração). Rode: node scripts/make-seed.mjs
+// Gera data/seed.json (imóveis iniciais do site). Rode: node scripts/make-seed.mjs
 import { writeFileSync } from "fs";
 const now = new Date().toISOString();
-const room = (id, name, photo, x, y, description = "") => ({ id, name, description, photos: [photo], hotspot: { x, y } });
+const f = (slug, name) => `/fotos/${slug}/${name}.jpg`;
+const room = (slug, id, name, photos, description = "") => ({ id: `${slug}-${id}`, name, description, photos: photos.map((p) => f(slug, p)) });
+const base = { status: "disponivel", published: true, price: 0, address: "", area: 0, bedrooms: 0, bathrooms: 0, parking: 0, updatedAt: now };
+
 const seed = {
   settings: {
     brokerName: "Josy Imóveis",
@@ -9,59 +12,82 @@ const seed = {
     whatsapp: "5511999999999",
     email: "contato@exemplo.com.br",
     instagram: "@josyimoveis",
-    city: "Casas e apartamentos",
-    heroTitle: "Encontre sua casa no bairro certo.",
-    heroSubtitle: "Explore o bairro. As casas coloridas estão à venda: clique para visitar o imóvel por dentro, cômodo por cômodo.",
-    about: "Atendimento direto com a corretora, do primeiro contato à entrega das chaves. Cada imóvel é visitado, fotografado e apresentado com todos os detalhes, para você conhecer tudo antes mesmo da visita.",
+    city: "Diadema, São Bernardo e região",
+    heroTitle: "Imóveis à venda com atendimento direto da corretora",
+    heroSubtitle: "Apartamentos, casas e terrenos. Fale direto comigo pelo WhatsApp e agende sua visita.",
+    about: "Atendimento direto com a corretora, do primeiro contato à entrega das chaves. Tiro suas dúvidas, acompanho a visita e ajudo com o financiamento bancário.",
     updatedAt: now,
   },
   properties: [
     {
-      id: "demo-casa", slug: "casa-jardim-das-acacias", title: "Casa Jardim das Acácias", type: "casa", status: "disponivel", published: true,
-      price: 1290000, neighborhood: "Jardim das Acácias", address: "Rua das Acácias (endereço de exemplo)",
-      area: 210, bedrooms: 3, bathrooms: 3, parking: 2,
-      description: "Casa térrea com conceito aberto, sala integrada à cozinha gourmet e grandes portas de vidro que se abrem para a piscina. Suíte master com closet e área de lazer completa para receber a família.",
-      highlights: ["Piscina aquecida", "Cozinha com ilha", "Suíte com closet", "Área de lazer coberta"],
-      cover: "/demo/casa-fachada.jpg", plan: "/demo/casa-planta.jpg",
+      ...base, id: "centro-diadema", slug: "apartamento-centro-diadema", title: "Apartamento no Centro de Diadema", type: "apartamento",
+      neighborhood: "Centro", city: "Diadema",
+      description: "Apartamento no centro de Diadema, todo acabado e escriturado, no 4º andar. Dá para financiar pelo banco.\n\nSala com parede de destaque em textura e teto rebaixado em gesso com spots, corredor com claraboia, cozinha com azulejo até o teto e janela, e quartos com guarda-roupa embutido.",
+      highlights: ["Escriturado", "Aceita financiamento bancário", "4º andar", "Todo acabado", "Teto em gesso com spots"],
+      cover: f("apartamento-centro-diadema", "sala"),
       rooms: [
-        room("c-sala", "Sala de estar", "/demo/casa-sala.jpg", 30, 57, "Pé-direito alto e integração total com o jardim."),
-        room("c-cozinha", "Cozinha", "/demo/casa-cozinha.jpg", 46, 36, "Ilha central em quartzo e armários sob medida."),
-        room("c-suite", "Suíte master", "/demo/casa-suite.jpg", 27, 26, "Cabeceira ripada e iluminação indireta."),
-        room("c-lazer", "Área de lazer", "/demo/casa-lazer.jpg", 72, 62, "Deck de madeira, piscina e espaço para refeições."),
+        room("apartamento-centro-diadema", "sala", "Sala", ["sala"]),
+        room("apartamento-centro-diadema", "corredor", "Corredor", ["corredor"]),
+        room("apartamento-centro-diadema", "cozinha", "Cozinha", ["cozinha", "cozinha-2"]),
+        room("apartamento-centro-diadema", "quarto1", "Quarto", ["quarto-1", "quarto-1b"]),
+        room("apartamento-centro-diadema", "quarto2", "Quarto", ["quarto-2"]),
       ],
-      lotId: "D3", createdAt: "2026-11-02T12:00:00.000Z", updatedAt: now,
+      createdAt: "2026-11-30T12:05:00.000Z",
     },
     {
-      id: "demo-ap", slug: "apartamento-vista-parque", title: "Apartamento Vista Parque", type: "apartamento", status: "disponivel", published: true,
-      price: 780000, neighborhood: "Centro", address: "Av. Central (endereço de exemplo) · 9º andar",
-      area: 86, bedrooms: 2, bathrooms: 2, parking: 1,
-      description: "Apartamento de alto padrão com varanda gourmet e vista para a cidade. Sala ampla integrada à cozinha americana, suíte com vista e acabamento em porcelanato.",
-      highlights: ["Varanda gourmet", "Vista panorâmica", "Portaria 24h", "Academia e piscina no prédio"],
-      cover: "/demo/ap-fachada.jpg", plan: "/demo/ap-planta.jpg",
+      ...base, id: "casa-grande-diadema", slug: "apartamento-casa-grande-diadema", title: "Apartamento no Casa Grande", type: "apartamento",
+      neighborhood: "Casa Grande", city: "Diadema",
+      description: "Apartamento no Casa Grande, em Diadema, no 4º andar.\n\nPintura nova e piso porcelanato na sala e nos quartos. Banheiro com box de vidro e armários planejados, cozinha com pia e gabinete, e área de serviço com janela e varal de teto.",
+      highlights: ["4º andar", "Pintura nova", "Piso porcelanato", "Banheiro com box e armários planejados"],
+      cover: f("apartamento-casa-grande-diadema", "quarto-1"),
       rooms: [
-        room("a-sala", "Sala de estar", "/demo/ap-sala.jpg", 40, 63, "Integrada à cozinha e à varanda."),
-        room("a-quarto", "Suíte", "/demo/ap-quarto.jpg", 77, 30, "Janela do piso ao teto com vista da cidade."),
-        room("a-banheiro", "Banheiro", "/demo/ap-banheiro.jpg", 54, 22, "Box de vidro e bancada em madeira."),
-        room("a-varanda", "Varanda", "/demo/ap-varanda.jpg", 28, 77, "Pôr do sol todos os dias."),
+        room("apartamento-casa-grande-diadema", "quarto1", "Quarto", ["quarto-1"]),
+        room("apartamento-casa-grande-diadema", "sala", "Sala", ["sala"]),
+        room("apartamento-casa-grande-diadema", "quarto2", "Quarto", ["quarto-2"]),
+        room("apartamento-casa-grande-diadema", "cozinha", "Cozinha", ["cozinha"]),
+        room("apartamento-casa-grande-diadema", "servico", "Área de serviço", ["area-de-servico"]),
+        room("apartamento-casa-grande-diadema", "banheiro", "Banheiro", ["banheiro"]),
       ],
-      lotId: "F1", createdAt: "2026-11-01T12:00:00.000Z", updatedAt: now,
+      createdAt: "2026-11-30T12:04:00.000Z",
     },
     {
-      id: "serraria-diadema", slug: "apartamento-serraria-diadema", title: "Apartamento na Serraria", type: "apartamento", status: "disponivel", published: true,
-      price: 0, neighborhood: "Serraria, Diadema", address: "Serraria · Diadema – SP",
-      area: 0, bedrooms: 0, bathrooms: 0, parking: 0,
-      description: "Apartamento na Serraria, em Diadema. Sala com parede de destaque, cozinha com armários planejados e bancada, quarto com guarda-roupa de portas de correr e piso cerâmico em todos os ambientes. Aceita financiamento bancário.\n\nA planta 3D é ilustrativa, feita a partir das fotos do imóvel.",
-      highlights: ["Aceita financiamento bancário", "Cozinha com armários planejados", "Guarda-roupa embutido no quarto", "Piso cerâmico em todo o apartamento"],
-      cover: "/demo/serraria/capa.jpg", plan: "/demo/serraria/planta.jpg",
+      ...base, id: "serraria-diadema", slug: "apartamento-serraria-diadema", title: "Apartamento na Serraria", type: "apartamento",
+      neighborhood: "Serraria", city: "Diadema",
+      description: "Apartamento na Serraria, em Diadema. Aceita financiamento bancário.\n\nSala com parede de destaque, cozinha com armários planejados e bancada, quarto com guarda-roupa de portas de correr e piso cerâmico em todos os ambientes.",
+      highlights: ["Aceita financiamento bancário", "Cozinha com armários planejados", "Guarda-roupa embutido", "Piso cerâmico em todo o apartamento"],
+      cover: f("apartamento-serraria-diadema", "sala"),
       rooms: [
-        room("s-sala", "Sala", "/demo/serraria/sala.jpg", 22, 60, "Parede de destaque e porta de entrada."),
-        room("s-cozinha", "Cozinha", "/demo/serraria/cozinha.jpg", 32, 33, "Armários planejados, bancada com cuba e azulejo até o teto."),
-        room("s-corredor", "Circulação", "/demo/serraria/corredor.jpg", 46, 62, "Corredor que liga sala, banheiro e quartos."),
-        room("s-quarto", "Quarto", "/demo/serraria/quarto.jpg", 74, 35, "Guarda-roupa de portas de correr e prateleiras."),
+        room("apartamento-serraria-diadema", "sala", "Sala", ["sala"]),
+        room("apartamento-serraria-diadema", "cozinha", "Cozinha", ["cozinha"]),
+        room("apartamento-serraria-diadema", "corredor", "Corredor", ["corredor"]),
+        room("apartamento-serraria-diadema", "quarto", "Quarto", ["quarto"]),
       ],
-      lotId: "B1", createdAt: "2026-11-28T03:00:00.000Z", updatedAt: now,
+      createdAt: "2026-11-30T12:03:00.000Z",
+    },
+    {
+      ...base, id: "sbc", slug: "apartamento-sao-bernardo-do-campo", title: "Apartamento em São Bernardo do Campo", type: "apartamento",
+      neighborhood: "", city: "São Bernardo do Campo",
+      description: "Apartamento em São Bernardo do Campo.\n\nSala para dois ambientes (estar e jantar) com janela ampla, cozinha, banheiro com box de vidro e piso claro. Janela com vista para a área verde do condomínio.",
+      highlights: ["Sala para dois ambientes", "Banheiro com box de vidro", "Vista para área verde"],
+      cover: f("apartamento-sbc", "sala"),
+      rooms: [
+        room("apartamento-sbc", "sala", "Sala", ["sala"]),
+        room("apartamento-sbc", "cozinha", "Cozinha", ["cozinha"]),
+        room("apartamento-sbc", "banheiro", "Banheiro", ["banheiro"]),
+        room("apartamento-sbc", "vista", "Vista da janela", ["vista"]),
+      ],
+      createdAt: "2026-11-30T12:02:00.000Z",
+    },
+    {
+      ...base, id: "itanhaem", slug: "terrenos-itanhaem", title: "Terrenos em Itanhaém", type: "terreno",
+      neighborhood: "", city: "Itanhaém",
+      description: "Terrenos em Itanhaém, no litoral sul de São Paulo.\n\nLotes cercados, com muito verde em volta, de frente para rua asfaltada e com rede elétrica na rua.",
+      highlights: ["Rua asfaltada", "Rede elétrica na rua", "Terreno cercado", "Litoral sul de SP"],
+      cover: f("terrenos-itanhaem", "terreno-1"),
+      rooms: [room("terrenos-itanhaem", "fotos", "Terreno", ["terreno-1", "terreno-2"])],
+      createdAt: "2026-11-30T12:01:00.000Z",
     },
   ],
 };
-writeFileSync(new URL("../data/seed.json", import.meta.url), JSON.stringify(seed, null, 2));
-console.log("data/seed.json criado");
+writeFileSync(new URL("../data/seed.json", import.meta.url), JSON.stringify(seed, null, 2) + "\n");
+console.log(`data/seed.json: ${seed.properties.length} imóveis`);
