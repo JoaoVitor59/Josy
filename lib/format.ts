@@ -44,3 +44,11 @@ export function galleryOf(p: { cover: string | null; rooms: { name: string; phot
 export function placeOf(p: { neighborhood: string; city: string }) {
   return [p.neighborhood, p.city].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(", ");
 }
+
+/** "5511983873851" → "(11) 98387-3851" */
+export function phoneLabel(phone: string): string {
+  const d = phone.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return phone;
+}

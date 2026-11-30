@@ -1,5 +1,5 @@
 import type { Settings } from "@/lib/types";
-import { whatsappLink } from "@/lib/format";
+import { phoneLabel, whatsappLink } from "@/lib/format";
 
 export default function SiteFooter({ settings }: { settings: Settings }) {
   return (
@@ -12,7 +12,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
         <div className="ftr-links">
           <b>Contato</b>
           {settings.whatsapp && (
-            <a href={whatsappLink(settings.whatsapp, "Olá! Vim pelo site.")} target="_blank" rel="noopener">WhatsApp</a>
+            <a href={whatsappLink(settings.whatsapp, "Olá! Vim pelo site.")} target="_blank" rel="noopener">WhatsApp {phoneLabel(settings.whatsapp)}</a>
           )}
           {settings.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
           {settings.instagram && (
@@ -21,7 +21,8 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
         </div>
       </div>
       <div className="wrap ftr-bottom">
-        © {new Date().getFullYear()} {settings.brokerName} · {settings.creci}
+        © {new Date().getFullYear()} {settings.brokerName}
+        {settings.creci ? ` · ${settings.creci}` : ""}
       </div>
     </footer>
   );

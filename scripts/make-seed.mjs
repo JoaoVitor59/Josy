@@ -8,10 +8,10 @@ const base = { status: "disponivel", published: true, price: 0, address: "", are
 const seed = {
   settings: {
     brokerName: "Josy Imóveis",
-    creci: "CRECI 00000-F",
-    whatsapp: "5511999999999",
-    email: "contato@exemplo.com.br",
-    instagram: "@josyimoveis",
+    creci: "",
+    whatsapp: "5511983873851",
+    email: "josy.santos2011@creci.org.br",
+    instagram: "",
     city: "Diadema, São Bernardo e região",
     heroTitle: "Imóveis à venda com atendimento direto da corretora",
     heroSubtitle: "Apartamentos, casas e terrenos. Fale direto comigo pelo WhatsApp e agende sua visita.",
