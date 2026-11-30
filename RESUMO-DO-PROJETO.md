@@ -11,11 +11,13 @@ A cliente não aceitou o orçamento da versão imersiva (mapa do bairro, planta 
 - **Página do anúncio:** galeria com miniaturas e tela cheia, caixa de preço com "Agendar visita" e "Fazer uma pergunta" (WhatsApp), características, destaques, descrição e "Veja também".
 - **Removidos:** mapa do bairro, lotes, planta 3D, pontos nos cômodos, transições de câmera e os 2 imóveis fictícios.
 - **Modelo de dados:** novo tipo `terreno` e campo `city`; saíram `plan`, `lotId` e `hotspot`. Os "cômodos" viraram "fotos por ambiente".
-- **Painel:** 3 passos (Informações, Foto principal, Fotos por ambiente).
+- **Sem painel (decisão da cliente):** o orçamento com site + painel não foi aceito. Ficou só o site; quando a Josy quiser mudar algo, pede ao desenvolvedor, que cobra à parte. Foram removidos o `/admin`, a API, o login, o Supabase, o envio de fotos, a atualização ao vivo, o ping diário e o backup. Os dados ficam em `data/imoveis.json` (o README explica como editar) e o site é todo estático.
+- **Publicado na Vercel:** https://josyimoveis.vercel.app (projeto `josyimoveis`). A branch de produção configurada na Vercel ainda é `claude/nice-ritchie-c8c2vh` (site antigo); os deploys de produção foram feitos manualmente a partir da branch `ccr-07172ac1-vh4e8y`.
+- **Contatos reais:** WhatsApp (11) 98387-3851 e e-mail josy.santos2011@creci.org.br. Faltam o número do CRECI e o Instagram.
 - **5 imóveis reais** (preço "Sob consulta"; metragem, quartos e vagas a preencher): Centro de Diadema, Casa Grande (Diadema), Serraria (Diadema), São Bernardo do Campo e Terrenos em Itanhaém.
 - **Fotos:** recortadas dos prints e tratadas com ImageMagick (luz, cor, nitidez, 2×). O conector do Canva não oferece filtros nem "aprimorar automaticamente", por isso o tratamento foi feito fora dele. Ficaram de fora: a churrasqueira da Serraria (marca d'água de outro site) e o print tremido do banheiro de SBC.
 
-As seções abaixo descrevem a versão anterior e ficam como histórico. Infraestrutura (Supabase, hospedagem, ping e backup) e painel continuam iguais.
+As seções abaixo descrevem a versão anterior (com painel, Supabase e mapa) e ficam só como histórico.
 
 
 ---

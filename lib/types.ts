@@ -15,7 +15,6 @@ export interface Property {
   title: string;
   type: PropertyType;
   status: PropertyStatus;
-  published: boolean;
   price: number;
   /** Bairro (ex.: Centro, Serraria). */
   neighborhood: string;
@@ -31,8 +30,8 @@ export interface Property {
   /** Foto principal (primeira da galeria e a do anúncio na lista). */
   cover: string | null;
   rooms: Room[];
+  /** Ordem na lista: os mais recentes aparecem primeiro. */
   createdAt: string;
-  updatedAt: string;
 }
 
 export interface Settings {
@@ -45,7 +44,6 @@ export interface Settings {
   heroTitle: string;
   heroSubtitle: string;
   about: string;
-  updatedAt: string;
 }
 
 export const TYPE_LABEL: Record<PropertyType, string> = {

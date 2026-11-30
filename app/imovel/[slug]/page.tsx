@@ -5,18 +5,21 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Gallery from "@/components/Gallery";
 import ListingCard, { financing, specsOf } from "@/components/ListingCard";
-import LiveRefresh from "@/components/LiveRefresh";
-import { contentVersion, propertyBySlug, publishedProperties, store } from "@/lib/store";
+import { properties as all, propertyBySlug, settings } from "@/lib/data";
 import { formatPrice, galleryOf, placeOf, whatsappLink } from "@/lib/format";
 import { STATUS_LABEL, TYPE_LABEL, TYPE_PLURAL } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return all.map((p) => ({ slug: p.slug }));
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = await propertyBySlug((await params).slug);
-  if (!p || !p.published) return { title: "Imóvel não encontrado" };
+  const p = propertyBySlug((await params).slug);
+  if (!p) return { title: "Imóvel não encontrado" };
   return {
     title: `${p.title} — ${formatPrice(p.price)}`,
     description: p.description.slice(0, 160),
@@ -26,8 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PropertyPage({ params }: Props) {
   const slug = (await params).slug;
-  const [p, settings, version, all] = await Promise.all([propertyBySlug(slug), store.getSettings(), contentVersion(), publishedProperties()]);
-  if (!p || !p.published) notFound();
+  const p = propertyBySlug(slug);
+  if (!p) notFound();
 
   const photos = galleryOf(p);
   const specs = specsOf(p);
@@ -50,7 +53,6 @@ export default async function PropertyPage({ params }: Props) {
 
   return (
     <>
-      <LiveRefresh initial={version} />
       <SiteHeader settings={settings} />
 
       <main className="wrap detail-wrap">

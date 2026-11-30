@@ -5,6 +5,3 @@ out
 .env.local
 *.tsbuildinfo
 next-env.d.ts
-# dados locais de desenvolvimento (em produção ficam no Supabase)
-data/db.json
-data/uploads/

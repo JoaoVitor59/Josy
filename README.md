@@ -1,69 +1,55 @@
-# Josy Imóveis: site + painel
+# Josy Imóveis: site
 
-Site de uma corretora autônoma (casas e apartamentos) com um painel interno onde ela mesma cadastra e edita os imóveis. O que ela salva no painel aparece no site na hora.
+Vitrine simples, em preto e branco, no estilo de marketplace, com os imóveis à venda da corretora Josy. **Não tem painel**: as alterações são feitas pelo desenvolvedor, sob pedido.
+
+No ar em https://josyimoveis.vercel.app
 
 ## Como o site funciona
-
-Vitrine simples, em preto e branco, no estilo de marketplace (lista de anúncios + página do anúncio):
 
 1. **Página inicial**: busca no topo, filtros por tipo (apartamento, casa, terreno) e por cidade, e os anúncios em cards com foto, preço, bairro e a etiqueta "Aceita financiamento". No celular, a lista fica com a foto ao lado do texto.
 2. **Página do imóvel**: galeria de fotos com miniaturas (tela cheia ao clicar, setas do teclado e arrastar no celular), caixa com preço e os botões "Agendar visita" e "Fazer uma pergunta" (WhatsApp com mensagem pronta), tabela de características, destaques, descrição e "Veja também".
 
-## Painel (`/admin`)
+## Como alterar o site (quando a Josy pedir)
 
-Entrada protegida por senha. Lá a corretora:
+Tudo fica em **`data/imoveis.json`**:
 
-- cria, edita, publica, despublica e exclui imóveis;
-- envia a foto principal e as fotos por ambiente (Sala, Cozinha, Quarto…), arrastando o arquivo ou escolhendo no celular. As fotos são reduzidas no navegador antes do envio;
-- marca o imóvel como Reservado ou Vendido (vendido vai para o fim da lista, com a etiqueta);
-- edita os dados do site em "Dados do site": nome, CRECI, WhatsApp, textos da página inicial e "sobre".
+- `settings`: nome, CRECI, WhatsApp (só números, com 55 e DDD), e-mail, Instagram e os textos da página inicial. Campo vazio (`""`) não aparece no site.
+- `properties`: um bloco por imóvel. Campos principais:
+  - `title`, `type` (`apartamento`, `casa` ou `terreno`), `status` (`disponivel`, `reservado` ou `vendido`)
+  - `price` (número, sem pontos; `0` mostra "Sob consulta"), `neighborhood` (bairro), `city`
+  - `area`, `bedrooms`, `bathrooms`, `parking` (`0` não aparece)
+  - `description` (use `\n\n` para pular parágrafo) e `highlights` (lista de destaques)
+  - `cover` (foto principal) e `rooms` (fotos agrupadas por ambiente: `name` e `photos`)
+  - `slug` (endereço da página: `/imovel/<slug>`) e `createdAt` (ordem na lista, os mais recentes primeiro)
+- **Vendeu?** Mude `status` para `vendido` (fica no fim da lista com a etiqueta) ou apague o bloco.
+- **Fotos novas**: coloque em `public/fotos/<slug>/` e use o caminho `/fotos/<slug>/nome.jpg`. Prefira JPG de até 2000 px.
 
-**Tempo real:** ao salvar, o site é revalidado na hora, e quem estiver com o site aberto vê a mudança em até cerca de 8 segundos, sem recarregar a página.
+Depois de editar: `npm run build` para conferir, faça o commit e publique (veja abaixo).
 
 ## Rodar no computador
 
 ```bash
 npm install
-cp .env.example .env.local   # defina ADMIN_PASSWORD
 npm run dev
 ```
 
-Site: http://localhost:3000 · Painel: http://localhost:3000/admin
+Abra http://localhost:3000
 
-Sem Supabase configurado, os dados ficam em `data/db.json` e as fotos em `data/uploads/`. Na primeira execução, os 5 imóveis de `data/seed.json` são copiados (gerados por `node scripts/make-seed.mjs`). Para recomeçar do zero, apague `data/db.json`.
+## Publicar
 
-## Publicar (Vercel + Supabase, ambos com plano gratuito)
-
-A hospedagem na Vercel não guarda arquivos em disco, por isso em produção os dados e as fotos ficam no Supabase.
-
-1. Crie um projeto em supabase.com e rode `supabase/schema.sql` no SQL Editor. Ele cria as tabelas e o bucket público `imoveis`.
-2. Em *Project Settings → API*, copie a **Project URL** e a chave **service_role**.
-3. Importe o repositório na Vercel e cadastre as variáveis de ambiente:
-   - `ADMIN_PASSWORD`: senha do painel
-   - `SESSION_SECRET`: texto longo e aleatório
-   - `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`
-4. Leve os imóveis iniciais para o Supabase:
-   ```bash
-   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/seed-supabase.mjs
-   ```
-5. Conecte o domínio da cliente na Vercel.
-
-A chave `service_role` só é usada no servidor e nunca vai para o navegador.
+Projeto `josyimoveis` na Vercel, ligado a este repositório. O site é todo estático (não precisa de banco de dados nem de variáveis de ambiente). Também funciona no Netlify (`netlify.toml`), cujo plano gratuito permite uso comercial.
 
 ## Estrutura
 
 | Pasta | O que tem |
 |---|---|
+| `data/imoveis.json` | imóveis e dados de contato |
+| `public/fotos` | fotos dos imóveis |
 | `app/page.tsx` | página inicial (busca, filtros e lista) |
-| `app/imovel/[slug]` | página do anúncio (galeria, preço, contato, características) |
-| `app/admin` | painel (login, lista, editor, dados do site) |
-| `app/api/admin/*` | API do painel (protegida pelo `middleware.ts`) |
-| `components/ListingCard.tsx` | card do anúncio |
-| `components/Gallery.tsx` | galeria de fotos com tela cheia |
-| `components/admin/*` | editor e envio de fotos |
-| `lib/store/*` | armazenamento (local ou Supabase) |
-| `public/fotos` | fotos tratadas dos imóveis iniciais |
+| `app/imovel/[slug]` | página do anúncio |
+| `components/` | topo, rodapé, card do anúncio e galeria |
+| `lib/` | leitura dos dados, tipos e formatação |
 
 ## Fotos
 
-As fotos de `public/fotos` vieram de prints dos anúncios. Foram recortadas (sem a tela do celular), corrigidas em luz e cor, com nitidez e ampliadas 2×, sem IA, para não alterar o imóvel. Fotos novas entram pelo painel.
+As fotos de `public/fotos` vieram de prints dos anúncios. Foram recortadas (sem a tela do celular), corrigidas em luz e cor, com nitidez e ampliadas 2×, sem IA, para não alterar o imóvel.

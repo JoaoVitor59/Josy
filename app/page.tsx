@@ -2,11 +2,8 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ListingCard from "@/components/ListingCard";
-import LiveRefresh from "@/components/LiveRefresh";
-import { contentVersion, publishedProperties, store } from "@/lib/store";
+import { properties as all, settings } from "@/lib/data";
 import { TYPE_LABEL, TYPE_PLURAL, type Property, type PropertyType } from "@/lib/types";
-
-export const dynamic = "force-dynamic";
 
 type Search = { q?: string; tipo?: string; cidade?: string };
 
@@ -30,7 +27,6 @@ function href(cur: Search, patch: Partial<Search>) {
 export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const cur: Search = { q: sp.q?.trim() || undefined, tipo: sp.tipo || undefined, cidade: sp.cidade || undefined };
-  const [settings, all, version] = await Promise.all([store.getSettings(), publishedProperties(), contentVersion()]);
 
   // vendidos vão para o fim da lista
   const rank = (p: Property) => (p.status === "vendido" ? 2 : p.status === "reservado" ? 1 : 0);
@@ -57,7 +53,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
 
   return (
     <>
-      <LiveRefresh initial={version} />
       <SiteHeader settings={settings} q={cur.q} />
 
       {!filtered && (
