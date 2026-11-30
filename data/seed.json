@@ -9,7 +9,7 @@
     "heroTitle": "Imóveis à venda com atendimento direto da corretora",
     "heroSubtitle": "Apartamentos, casas e terrenos. Fale direto comigo pelo WhatsApp e agende sua visita.",
     "about": "Atendimento direto com a corretora, do primeiro contato à entrega das chaves. Tiro suas dúvidas, acompanho a visita e ajudo com o financiamento bancário.",
-    "updatedAt": "2026-11-30T16:11:19.806Z"
+    "updatedAt": "2026-11-30T16:17:06.740Z"
   },
   "properties": [
     {
@@ -21,7 +21,7 @@
       "bedrooms": 0,
       "bathrooms": 0,
       "parking": 0,
-      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "updatedAt": "2026-11-30T16:17:06.740Z",
       "id": "centro-diadema",
       "slug": "apartamento-centro-diadema",
       "title": "Apartamento no Centro de Diadema",
@@ -92,7 +92,7 @@
       "bedrooms": 0,
       "bathrooms": 0,
       "parking": 0,
-      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "updatedAt": "2026-11-30T16:17:06.740Z",
       "id": "casa-grande-diadema",
       "slug": "apartamento-casa-grande-diadema",
       "title": "Apartamento no Casa Grande",
@@ -106,14 +106,14 @@
         "Piso porcelanato",
         "Banheiro com box e armários planejados"
       ],
-      "cover": "/fotos/apartamento-casa-grande-diadema/quarto-1.jpg",
+      "cover": "/fotos/apartamento-casa-grande-diadema/quarto-2.jpg",
       "rooms": [
         {
-          "id": "apartamento-casa-grande-diadema-quarto1",
+          "id": "apartamento-casa-grande-diadema-quarto2",
           "name": "Quarto",
           "description": "",
           "photos": [
-            "/fotos/apartamento-casa-grande-diadema/quarto-1.jpg"
+            "/fotos/apartamento-casa-grande-diadema/quarto-2.jpg"
           ]
         },
         {
@@ -125,11 +125,11 @@
           ]
         },
         {
-          "id": "apartamento-casa-grande-diadema-quarto2",
+          "id": "apartamento-casa-grande-diadema-quarto1",
           "name": "Quarto",
           "description": "",
           "photos": [
-            "/fotos/apartamento-casa-grande-diadema/quarto-2.jpg"
+            "/fotos/apartamento-casa-grande-diadema/quarto-1.jpg"
           ]
         },
         {
@@ -168,7 +168,7 @@
       "bedrooms": 0,
       "bathrooms": 0,
       "parking": 0,
-      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "updatedAt": "2026-11-30T16:17:06.740Z",
       "id": "serraria-diadema",
       "slug": "apartamento-serraria-diadema",
       "title": "Apartamento na Serraria",
@@ -228,7 +228,7 @@
       "bedrooms": 0,
       "bathrooms": 0,
       "parking": 0,
-      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "updatedAt": "2026-11-30T16:17:06.740Z",
       "id": "sbc",
       "slug": "apartamento-sao-bernardo-do-campo",
       "title": "Apartamento em São Bernardo do Campo",
@@ -287,7 +287,7 @@
       "bedrooms": 0,
       "bathrooms": 0,
       "parking": 0,
-      "updatedAt": "2026-11-30T16:11:19.806Z",
+      "updatedAt": "2026-11-30T16:17:06.740Z",
       "id": "itanhaem",
       "slug": "terrenos-itanhaem",
       "title": "Terrenos em Itanhaém",

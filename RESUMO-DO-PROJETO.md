@@ -1,7 +1,22 @@
 # Resumo geral: projeto Josy Imóveis
 
 > Documento de passagem de contexto. Reúne tudo o que foi feito até agora, para outro chat ou pessoa continuar do ponto onde paramos.
-> Última atualização: 28/11/2026.
+> Última atualização: 30/11/2026.
+
+## ⚠️ Mudança de 30/11/2026: site novo, mais simples
+
+A cliente não aceitou o orçamento da versão imersiva (mapa do bairro, planta 3D e transições de câmera). O site público foi refeito como uma **vitrine simples em preto e branco, no estilo de marketplace**:
+
+- **Página inicial:** busca, filtros por tipo e cidade (com contagem) e cards com foto, preço, bairro e a etiqueta "Aceita financiamento". No celular, a lista tem a foto ao lado do texto.
+- **Página do anúncio:** galeria com miniaturas e tela cheia, caixa de preço com "Agendar visita" e "Fazer uma pergunta" (WhatsApp), características, destaques, descrição e "Veja também".
+- **Removidos:** mapa do bairro, lotes, planta 3D, pontos nos cômodos, transições de câmera e os 2 imóveis fictícios.
+- **Modelo de dados:** novo tipo `terreno` e campo `city`; saíram `plan`, `lotId` e `hotspot`. Os "cômodos" viraram "fotos por ambiente".
+- **Painel:** 3 passos (Informações, Foto principal, Fotos por ambiente).
+- **5 imóveis reais** (preço "Sob consulta"; metragem, quartos e vagas a preencher): Centro de Diadema, Casa Grande (Diadema), Serraria (Diadema), São Bernardo do Campo e Terrenos em Itanhaém.
+- **Fotos:** recortadas dos prints e tratadas com ImageMagick (luz, cor, nitidez, 2×). O conector do Canva não oferece filtros nem "aprimorar automaticamente", por isso o tratamento foi feito fora dele. Ficaram de fora: a churrasqueira da Serraria (marca d'água de outro site) e o print tremido do banheiro de SBC.
+
+As seções abaixo descrevem a versão anterior e ficam como histórico. Infraestrutura (Supabase, hospedagem, ping e backup) e painel continuam iguais.
+
 
 ---
 

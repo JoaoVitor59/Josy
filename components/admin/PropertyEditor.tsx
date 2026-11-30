@@ -2,30 +2,19 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Property, Room } from "@/lib/types";
 import { newId, formatPrice } from "@/lib/format";
-import { lotById, lotFitsType } from "@/lib/map";
 import { PhotoList, SingleImage } from "./Uploaders";
-import LotPicker from "./LotPicker";
 
 type Msg = { kind: "ok" | "err" | ""; text: string };
 
-export default function PropertyEditor({
-  initial,
-  takenLots,
-  isNew = false,
-}: {
-  initial: Property;
-  takenLots: Record<string, string>;
-  isNew?: boolean;
-}) {
+export default function PropertyEditor({ initial, isNew = false }: { initial: Property; isNew?: boolean }) {
   const router = useRouter();
   const [p, setP] = useState<Property>(initial);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<Msg>({ kind: "", text: "" });
-  const [activeRoom, setActiveRoom] = useState<string | null>(initial.rooms[0]?.id ?? null);
   const [highlightsText, setHighlightsText] = useState(initial.highlights.join("\n"));
 
   const set = <K extends keyof Property>(k: K, v: Property[K]) => {
@@ -56,13 +45,6 @@ export default function PropertyEditor({
     return () => window.removeEventListener("beforeunload", h);
   }, [dirty]);
 
-  // se mudar casa <-> apartamento e o lote não servir mais, tira do mapa
-  useEffect(() => {
-    const lot = lotById(p.lotId);
-    if (lot && !lotFitsType(lot, p.type)) set("lotId", null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.type]);
-
   const save = async () => {
     setSaving(true);
     setMsg({ kind: "", text: "" });
@@ -80,8 +62,7 @@ export default function PropertyEditor({
     const saved: Property = await r.json();
     setP(saved);
     setDirty(false);
-    if (p.lotId && !saved.lotId) setMsg({ kind: "err", text: "Salvo, mas o lote escolhido já estava ocupado. Escolha outro." });
-    else setMsg({ kind: "ok", text: saved.published ? "Salvo! O site já foi atualizado." : "Salvo como rascunho (não aparece no site)." });
+    setMsg({ kind: "ok", text: saved.published ? "Salvo! O site já foi atualizado." : "Salvo como rascunho (não aparece no site)." });
     if (isNew) {
       try {
         sessionStorage.setItem("josy_saved", "1");
@@ -100,9 +81,8 @@ export default function PropertyEditor({
   };
 
   const addRoom = () => {
-    const r: Room = { id: newId(), name: "", description: "", photos: [], hotspot: null };
+    const r: Room = { id: newId(), name: "", description: "", photos: [] };
     setP((prev) => ({ ...prev, rooms: [...prev.rooms, r] }));
-    setActiveRoom(r.id);
     setDirty(true);
   };
   const moveRoom = (i: number, d: number) => {
@@ -113,15 +93,6 @@ export default function PropertyEditor({
     set("rooms", rooms);
   };
 
-  const planRef = useRef<HTMLDivElement>(null);
-  const placeHotspot = (e: React.MouseEvent) => {
-    if (!activeRoom || !planRef.current) return;
-    const b = planRef.current.getBoundingClientRect();
-    const x = Math.round(((e.clientX - b.left) / b.width) * 1000) / 10;
-    const y = Math.round(((e.clientY - b.top) / b.height) * 1000) / 10;
-    setRoom(activeRoom, { hotspot: { x, y } });
-  };
-  const active = p.rooms.find((r) => r.id === activeRoom);
 
   return (
     <>
@@ -148,8 +119,9 @@ export default function PropertyEditor({
             <label className="field c1">
               Tipo
               <select value={p.type} onChange={(e) => set("type", e.target.value as Property["type"])}>
-                <option value="casa">Casa</option>
                 <option value="apartamento">Apartamento</option>
+                <option value="casa">Casa</option>
+                <option value="terreno">Terreno</option>
               </select>
             </label>
             <label className="field c2">
@@ -159,10 +131,14 @@ export default function PropertyEditor({
             </label>
             <label className="field c2">
               Bairro
-              <input value={p.neighborhood} onChange={(e) => set("neighborhood", e.target.value)} />
+              <input value={p.neighborhood} placeholder="Ex.: Centro" onChange={(e) => set("neighborhood", e.target.value)} />
             </label>
-            <label className="field c4" style={{ gridColumn: "span 4" }}>
-              Endereço <small>(aparece na página do imóvel; pode ser só a rua)</small>
+            <label className="field c2">
+              Cidade <small>(vira filtro no site)</small>
+              <input value={p.city} placeholder="Ex.: Diadema" onChange={(e) => set("city", e.target.value)} />
+            </label>
+            <label className="field c6">
+              Endereço <small>(opcional; aparece na página do imóvel, pode ser só a rua)</small>
               <input value={p.address} onChange={(e) => set("address", e.target.value)} />
             </label>
             {(
@@ -183,7 +159,7 @@ export default function PropertyEditor({
               <select value={p.status} onChange={(e) => set("status", e.target.value as Property["status"])}>
                 <option value="disponivel">Disponível</option>
                 <option value="reservado">Reservado</option>
-                <option value="vendido">Vendido (sai do mapa)</option>
+                <option value="vendido">Vendido</option>
               </select>
             </label>
             <label className="field c6">
@@ -198,98 +174,49 @@ export default function PropertyEditor({
         </div>
       </div>
 
-      {/* 2. Imagens principais */}
+      {/* 2. Foto principal */}
       <div className="a-card" style={{ marginTop: 16 }}>
         <div className="a-section" style={{ marginTop: 0 }}>
-          <h2>2. Imagens principais</h2>
-          <p>A foto de capa abre a página. A visão panorâmica é a imagem do imóvel inteiro (planta 3D, maquete ou foto de cima), onde ficam os pontos clicáveis de cada cômodo.</p>
+          <h2>2. Foto principal</h2>
+          <p>É a foto que aparece na lista de imóveis e abre a galeria. Escolha a mais bonita.</p>
           <div className="form-grid">
             <div className="field c3">
-              Foto de capa (fachada)
-              <SingleImage value={p.cover} onChange={(u) => set("cover", u)} hint="Fachada ou vista aérea" />
-            </div>
-            <div className="field c3">
-              Visão panorâmica do imóvel
-              <SingleImage value={p.plan} onChange={(u) => set("plan", u)} hint="Planta 3D / vista de cima" />
+              <SingleImage value={p.cover} onChange={(u) => set("cover", u)} hint="Foto principal" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* 3. Cômodos */}
+      {/* 3. Fotos por ambiente */}
       <div className="a-card" style={{ marginTop: 16 }}>
         <div className="a-section" style={{ marginTop: 0 }}>
-          <h2>3. Cômodos</h2>
-          <p>Cada cômodo vira um ponto clicável na visão panorâmica. Selecione o cômodo e clique na imagem abaixo para marcar onde ele fica.</p>
-
-          {p.plan && p.rooms.length > 0 && (
-            <div style={{ marginBottom: 16 }}>
-              <div style={{ fontSize: 14, marginBottom: 8 }}>
-                {active ? (
-                  <>Clique na imagem para posicionar: <b>{active.name || "cômodo sem nome"}</b></>
-                ) : (
-                  "Selecione um cômodo abaixo"
-                )}
-              </div>
-              <div className="place-box" ref={planRef} onClick={placeHotspot}>
-                <img src={p.plan} alt="Visão panorâmica" />
-                {p.rooms.map((r) =>
-                  r.hotspot ? (
-                    <div key={r.id} className={`pin${r.id === activeRoom ? " active" : ""}`} style={{ left: `${r.hotspot.x}%`, top: `${r.hotspot.y}%` }}>
-                      <i />
-                      <b>{r.name || "?"}</b>
-                    </div>
-                  ) : null,
-                )}
-              </div>
-            </div>
-          )}
-          {!p.plan && p.rooms.length > 0 && (
-            <p style={{ background: "#fbf0d5", color: "#8a6510", padding: 10, borderRadius: 8, fontSize: 14 }}>
-              Envie a visão panorâmica (passo 2) para marcar os cômodos nela. Sem ela, o visitante navega pelos cômodos em sequência.
-            </p>
-          )}
+          <h2>3. Fotos por ambiente</h2>
+          <p>Crie um grupo para cada ambiente (Sala, Cozinha, Quarto…) e envie as fotos. No site, todas aparecem na galeria com o nome do ambiente.</p>
 
           {p.rooms.map((r, i) => (
-            <div key={r.id} className="room-edit" style={r.id === activeRoom ? { borderColor: "#e8b65a", boxShadow: "0 0 0 2px #f7e3b8" } : undefined} onFocusCapture={() => setActiveRoom(r.id)}>
+            <div key={r.id} className="room-edit">
               <div className="room-edit-head">
                 <label className="field" style={{ flex: 1 }}>
-                  <span className="sr-only">Nome do cômodo</span>
-                  <input value={r.name} placeholder="Nome do cômodo (ex.: Sala de estar)" onChange={(e) => setRoom(r.id, { name: e.target.value })} />
+                  <span className="sr-only">Nome do ambiente</span>
+                  <input value={r.name} placeholder="Nome do ambiente (ex.: Sala)" onChange={(e) => setRoom(r.id, { name: e.target.value })} />
                 </label>
-                <button type="button" className={`btn btn-sm${r.id === activeRoom ? " btn-gold" : ""}`} onClick={() => setActiveRoom(r.id)} disabled={!p.plan}>
-                  {r.hotspot ? "📍 Reposicionar" : "📍 Marcar na planta"}
-                </button>
                 <button type="button" className="btn btn-sm" onClick={() => moveRoom(i, -1)} title="Subir">↑</button>
                 <button type="button" className="btn btn-sm" onClick={() => moveRoom(i, 1)} title="Descer">↓</button>
                 <button
                   type="button"
                   className="btn btn-sm btn-danger"
                   onClick={() => {
-                    if (r.photos.length && !confirm(`Remover o cômodo "${r.name}"?`)) return;
+                    if (r.photos.length && !confirm(`Remover o ambiente "${r.name}" e as fotos dele?`)) return;
                     set("rooms", p.rooms.filter((x) => x.id !== r.id));
                   }}
                 >
                   Remover
                 </button>
               </div>
-              <label className="field">
-                <span>Descrição curta <small>(opcional)</small></span>
-                <input value={r.description} onChange={(e) => setRoom(r.id, { description: e.target.value })} />
-              </label>
               <PhotoList value={r.photos} onChange={(photos) => setRoom(r.id, { photos })} />
             </div>
           ))}
-          <button type="button" className="btn" style={{ marginTop: 12 }} onClick={addRoom}>+ Adicionar cômodo</button>
-        </div>
-      </div>
-
-      {/* 4. Mapa */}
-      <div className="a-card" style={{ marginTop: 16 }}>
-        <div className="a-section" style={{ marginTop: 0 }}>
-          <h2>4. Lugar no mapa do bairro</h2>
-          <p>Escolha qual casa ou prédio do mapa vai ficar colorido para este imóvel. {p.lotId ? <b>Lote escolhido: {p.lotId}</b> : "Sem lote, o imóvel aparece só na lista."}</p>
-          <LotPicker value={p.lotId} type={p.type} taken={takenLots} onChange={(id) => set("lotId", id)} />
+          <button type="button" className="btn" style={{ marginTop: 12 }} onClick={addRoom}>+ Adicionar ambiente</button>
         </div>
       </div>
 

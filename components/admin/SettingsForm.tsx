@@ -9,7 +9,7 @@ const FIELDS: { k: keyof Settings; label: string; hint?: string; long?: boolean;
   { k: "whatsapp", label: "WhatsApp", hint: "Com DDI e DDD, só números. Ex.: 5511999999999", span: 2 },
   { k: "email", label: "E-mail", span: 2 },
   { k: "instagram", label: "Instagram", hint: "Ex.: @seuperfil", span: 2 },
-  { k: "city", label: "Frase pequena acima do título", hint: "Ex.: Imóveis em Campinas", span: 6 },
+  { k: "city", label: "Frase pequena acima do título", hint: "Ex.: Diadema, São Bernardo e região", span: 6 },
   { k: "heroTitle", label: "Título da página inicial", span: 6 },
   { k: "heroSubtitle", label: "Texto abaixo do título", long: true, span: 6 },
   { k: "about", label: "Sobre você", long: true, span: 6 },

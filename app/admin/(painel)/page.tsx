@@ -34,8 +34,8 @@ export default async function AdminHome() {
                   )}
                 </h3>
                 <small>
-                  {TYPE_LABEL[p.type]} · {formatPrice(p.price)} · {p.rooms.length} cômodo(s)
-                  {p.lotId ? ` · lote ${p.lotId} no mapa` : " · fora do mapa"}
+                  {TYPE_LABEL[p.type]} · {formatPrice(p.price)}
+                  {p.city ? ` · ${p.city}` : ""} · {p.rooms.reduce((n, r) => n + r.photos.length, 0)} foto(s)
                 </small>
               </div>
               <div className="a-actions">
